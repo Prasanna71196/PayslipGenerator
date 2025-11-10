@@ -1,0 +1,366 @@
+{% load static %}
+{% load humanize number_to_words %}
+{% load humanize %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Salary Slip</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Styles from the provided image for perfect match */
+        body {
+            font-family: 'Montserrat', Arial, sans-serif;
+            background: #f6fff1;
+            margin: 0;
+        }
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 24px 32px 12px 32px;
+        }
+        .header-title {
+            font-size: 2rem;
+            color: #36348d;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+        .header-sub {
+            color: #36348d;
+            font-size: 1.1rem;
+            margin-bottom: 6px;
+        }
+        .header-actions {
+            display: flex;
+            gap: 18px;
+            align-items: center;
+        }
+        .header-actions a, .header-actions button {
+            color: #fff;
+            background: #36348d;
+            border: none;
+            padding: 9px 27px;
+            border-radius: 6px;
+            font-size: 1.06rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            margin-left: 8px;
+        }
+        .main-bg {
+            background: #f6fff1;
+            width: 100%;
+            min-height: 100vh;
+            padding-bottom: 30px;
+        }
+        .generator-title {
+            text-align: center;
+            font-weight: bold;
+            margin-bottom: 10px;
+            padding-top: 12px;
+            font-size: 1.18rem;
+            background: #f6fff1;
+        }
+        .top-actions {
+            text-align: center;
+            margin-top: 18px;
+            margin-bottom: 18px;
+        }
+        .top-actions button, .top-actions a {
+            background: #36348d;
+            color: #fff;
+            border: none;
+            border-radius: 7px;
+            margin: 0 7px;
+            padding: 8px 24px;
+            font-size: 1.07rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 600;
+        }
+        .salaryslip-box {
+            max-width: 630px;
+            background: #fff;
+            margin: 0 auto 0 auto;
+            border-radius: 16px;
+            box-shadow: 0 1px 16px 0 rgba(46, 38, 127, 0.10);
+            padding: 20px 22px 32px 22px;
+            border: 1.5px solid #e3eddb;
+        }
+        .slip-header-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+        .payslip-logo {
+            width: 62px;
+            margin-bottom: 7px;
+        }
+        .salaryslip-meta {
+            text-align: right;
+            font-size: 15px;
+        }
+        .salaryslip-meta strong {
+            font-size: 15.4px;
+        }
+        .salaryslip-divider {
+            border: 0;
+            border-top: 1.4px solid #e2e8f0;
+            margin: 13px 0;
+        }
+        .tables-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin-top: 0;
+        }
+        table {
+            width: 100%;
+            background: #f6fff1;
+            border-radius: 6px;
+            border-spacing: 0;
+            margin-bottom: 7px;
+        }
+        th {
+            background: #f6fff1;
+            color: #313177;
+            font-size: 1.07rem;
+            font-weight: 700;
+            padding: 7px 2px;
+        }
+        td {
+            padding: 8px 7px 8px 7px;
+            font-size: 1.05rem;
+        }
+        .table-footer {
+            background: #36348d;
+            color: #fff;
+            font-weight: bold;
+            font-size: 1.04rem;
+        }
+        .summary-row {
+            margin-top: 18px;
+            background: #f6fff1;
+            border-radius: 7px;
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border: 1px solid #e3eddb;
+            font-size: 1.08rem;
+        }
+        .summary-title {
+            font-weight: bold;
+        }
+        .summary-amount {
+            color: #fff;
+            background: #36348d;
+            border-radius: 6px;
+            padding: 7px 27px;
+            font-size: 1.13rem;
+            font-weight: 700;
+        }
+        .amount-in-words {
+            margin-top: 4px;
+            font-size: 1.07rem;
+            text-align: left;
+            color: #444;
+        }
+        .ack-section {
+            margin-top: 33px;
+            text-align: center;
+        }
+        .ack-title {
+            font-weight: 700;
+            color: #36348d;
+            margin-bottom: 17px;
+            letter-spacing: 1px;
+        }
+        .ack-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0 18px;
+        }
+        .ack-col {
+            width: 49%;
+            text-align: center;
+        }
+        .ack-underline {
+            border-bottom: 2.2px solid #36348d;
+            display: inline-block;
+            width: 80%;
+            margin: 16px 0 7px 0;
+        }
+        .ack-name {
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+        .ack-role {
+            font-size: 0.97rem;
+            color: #555;
+        }
+        @media (max-width: 700px) {
+            .salaryslip-box, .header {
+                padding: 6px;
+            }
+            .tables-section, .ack-row {
+                display: block;
+            }
+            .ack-col {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div>
+            <span class="header-title">VETRI IT SYSTEMS</span>
+            <span class="header-sub">-Employee Payslip-</span>
+        </div>
+        <div class="header-actions">
+            <a href="#">Generate Payslip</a>
+            <form action="{% url 'login' %}" method="post" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit">Logout</button>
+            </form>
+        </div>
+    </div>
+    <div class="main-bg">
+        <div class="generator-title">EMPLOYEE PAYSLIP</div>
+        <div class="top-actions">
+            <button onclick="window.print()">
+                <!-- Print icon -->
+                <svg height="18" viewBox="0 0 24 24" width="18" style="vertical-align:middle;">
+                    <path fill="#fff" d="M19 8H5c-1.1 0-2 .9-2 2v6h4v4h10v-4h4v-6c0-1.1-.9-2-2-2zm-3 10H8v-4h8v4zm3-14H5V3h14v1z"/>
+                </svg>
+                Print
+            </button>
+            <a href="#" onclick="window.print()">
+                <!-- Download icon -->
+                <svg height="18" viewBox="0 0 24 24" width="18" style="vertical-align:middle;">
+                    <path fill="#fff" d="M5 20h14v-2H5v2zm7-18l-7 7h4v6h6v-6h4l-7-7z"/>
+                </svg>
+                Download
+            </a>
+        </div>
+        <div class="salaryslip-box" id="salaryslip-box">
+            <div class="slip-header-wrapper">
+                <div style="width: 42%;">
+                    <img src="{% static 'auth_app/vetri_logo.png' %}" class="payslip-logo"/>
+                    <div class="payslip-company">
+                        <div style="font-weight: bold;">VETRI IT SYSTEMS PVT LTD.,</div>
+                        <div style="font-size:95%;">Shanthi complex, Second floor,<br/>
+                        Surandai, Tenkasi – 627 859<br/>
+                        India</div>
+                    </div>
+                </div>
+                <div class="salaryslip-meta" style="width: 55%;">
+                    <div><strong>Employee Statement</strong></div>
+                    <table style="width:100%;background:#fff;margin-top:5px;">
+                        <tr>
+                            <td>Employee Name :</td>
+                            <td>{{ payslip.employee_name }}</td>
+                        </tr>
+                        <tr>
+                            <td>Employee ID :</td>
+                            <td>{{ payslip.employee_id }}</td>
+                        </tr>
+                        <tr>
+                            <td>Pay Period :</td>
+                            <td>{{ payslip.pay_period }}</td>
+                        </tr>
+                        <tr>
+                            <td>Paid Days :</td>
+                            <td>{{ payslip.paid_days }}</td>
+                        </tr>
+                        <tr>
+                            <td>Loss of Pay Days :</td>
+                            <td>{{ payslip.loss_pay_days }}</td>
+                        </tr>
+                        <tr>
+                            <td>Payment Date :</td>
+                            <td>{{ payslip.payment_date }}</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            <hr class="salaryslip-divider"/>
+            <div class="tables-section">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Earnings</th>
+                            <th>Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Basic</td>
+                            <td>₹ {{ payslip.basic|intcomma }}</td>
+                        </tr>
+                        <tr>
+                            <td>Incentive</td>
+                            <td>₹ {{ payslip.incentive|intcomma }}</td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr class="table-footer">
+                            <td>Gross Earnings</td>
+                            <td>₹ {{ payslip.gross_earnings|intcomma }}</td>
+                        </tr>
+                    </tfoot>
+                </table>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Deduction</th>
+                            <th>Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Income Tax</td>
+                            <td>₹ {{ payslip.income_tax|intcomma }}</td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr class="table-footer">
+                            <td>Total Deduction</td>
+                            <td>₹ {{ payslip.total_deduction|intcomma }}</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+            <div class="summary-row">
+                <div>
+                    <div class="summary-title">TOTAL NET PAYABLE</div>
+                    <div style="font-size:0.93rem;">Gross Earnings – Total Deduction</div>
+                </div>
+                <div class="summary-amount">₹ {{ payslip.net_payable|intcomma }}</div>
+            </div>
+            <div class="amount-in-words">
+                Amount in words : Indian Rupee {{ payslip.net_payable|amount_in_words }} Only
+            </div>
+            <div class="ack-section">
+                <div class="ack-title">ACKNOWLEDGED BY,</div>
+                <div class="ack-row">
+                    <div class="ack-col">
+                        <div class="ack-underline"></div>
+                        <div class="ack-name">{{ payslip.employee_name }}</div>
+                        <div class="ack-role">Employee, VETRI IT SYSTEMS PVT LTD.,</div>
+                    </div>
+                    <div class="ack-col">
+                        <div class="ack-underline"></div>
+                        <div class="ack-name">AUTHORISED NAME</div>
+                        <div class="ack-role">Managing Director, VETRI IT SYSTEMS PVT LTD.,</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

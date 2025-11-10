@@ -1,0 +1,227 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Vetri IT Systems - Employee Payslip</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Use Google Fonts for similar look -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            width: 100vw;
+            font-family: 'Montserrat', Arial, sans-serif;
+            background: #fff;
+            overflow-x: hidden;
+        }
+        .split-container {
+            display: flex;
+            min-height: 100vh;
+            gap:20px;
+        }
+        .left-panel {
+            flex: 1;
+            background: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: center;
+            padding: 90px 20px 60px 60px;
+            height: 550px;
+        }
+        .logo-title {
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+        }
+        .logo-title img {
+            width: 160px;
+            height: 160px;
+            margin-right: 26px;
+
+        }
+        .system-title {
+            color: #36348d;
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+        .subtitle {
+            color: #36348d;
+            font-size: 1.7rem;
+            margin-bottom: 24px;
+            font-weight: 400;
+        }
+        .illustration {
+            padding-top: 50px;
+            width: 85%;
+            max-width: 550px;
+            
+        }
+        /* Right panel */
+        .right-panel {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fff;
+            min-height: 100vh;
+        }
+        .login-card {
+            background: #f6fff1;
+            border-radius: 34px;
+            box-shadow: 0 2px 24px 0 rgba(46, 38, 127, 0.1);
+            padding: 50px 48px 40px 48px;
+            width: 94%;
+            max-width: 520px;
+            height: 600px;
+        }
+        .login-card h1 {
+            color: #36348d;
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            text-align: center;
+            line-height: 1.5;
+        }
+        .login-card h2 {
+            color: #36348d;
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin: 0 0 8px 0;
+        }
+        .login-card p {
+            color: #36348d;
+            font-size: 1.4rem;
+            margin-bottom: 34px;
+        }
+        .input-group {
+            background: #fff;
+            border-radius: 40px;
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            box-shadow: 0 1px 3px 0 rgba(46, 38, 127, 0.04);
+        }
+        .input-group svg {
+            margin: 0 14px;
+            color: #36348d;
+            font-size: 1.2rem;
+        }
+        .input-group input {
+            border: none;
+            outline: none;
+            background: transparent;
+            padding: 20px 0;
+            width: 100%;
+            font-size: 1.1rem;
+            color: #36348d;
+        }
+        .options-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 26px;
+            color: #222;
+            font-size: 1rem;
+        }
+        .options-row label {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            cursor: pointer;
+        }
+        .options-row input[type="checkbox"] {
+            accent-color: #36348d;
+        }
+        .options-row a {
+            color: #36348d;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .login-btn {
+            width: 100%;
+            padding: 18px;
+            font-size: 1.2rem;
+            color: #fff;
+            background: #36348d;
+            border: none;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 700;
+        }
+        .login-btn:hover {
+            background: #22206b;
+        }
+        /* Message styling */
+        .error {
+            color: #d0332d;
+            margin-bottom: 18px;
+            text-align: left;
+            font-size: 1.1rem;
+        }
+        @media (max-width: 900px) {
+            .split-container {
+                flex-direction: column;
+            }
+            .left-panel {
+                align-items: center;
+                padding: 24px 8px 8px 8px;
+            }
+            .right-panel {
+                padding: 32px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="split-container">
+    <div class="left-panel">
+        <div class="logo-title">
+            <img src="{% static 'auth_app/vetri_logo.png' %}" alt="Vetri IT Systems Logo" />
+            <div>
+                <div class="system-title">VETRI IT SYSTEMS</div>
+                <div class="subtitle">-Employee Payslip-</div>
+            </div>
+        </div>
+        <img src="{% static 'auth_app/payslip_illustration.png' %}" alt="Payslip Illustration" class="illustration" />
+    </div>
+    <div class="right-panel">
+        <div class="login-card">
+            <h1>Hello, Welcome Back!<br>Login to continue</h1>
+            <br><br>
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="error">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+            <form method="post">
+                {% csrf_token %}
+                <div class="input-group">
+                    <!-- User icon SVG -->
+                    <svg width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="#36348d" stroke-width="2" d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm0 2c-4.418 0-8 2.015-8 4.5V21h16v-2.5c0-2.485-3.582-4.5-8-4.5Z"/></svg>
+                    <input type="text" name="username" placeholder="Username/Email" required autofocus />
+                </div>
+                <div class="input-group">
+                    <!-- Lock icon SVG -->
+                    <svg width="24" height="24" fill="none" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="10" rx="2" stroke="#36348d" stroke-width="2"/><path stroke="#36348d" stroke-width="2" d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    <input type="password" name="password" placeholder="Password" required />
+                </div>
+                <br>
+                <div class="options-row">
+                    <label>
+                        <input type="checkbox" name="remember" />
+                        Remember me
+                    </label>
+                    <a href="#">Forget Password?</a>
+                </div>
+                <br><br>
+                <button class="login-btn" type="submit">Login</button>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>

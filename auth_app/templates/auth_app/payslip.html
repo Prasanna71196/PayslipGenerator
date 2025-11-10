@@ -1,0 +1,455 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Employee Payslip Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Montserrat', Arial, sans-serif;
+            background: #f6fff1;
+            margin: 0;
+        }
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 24px 32px 12px 32px;
+        }
+        .header-logo-title {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        .header-logo {
+            width: 56px;
+            height: 56px;
+        }
+        .header-title {
+            font-size: 2rem;
+            color: #36348d;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+        .header-sub {
+            color: #36348d;
+            font-size: 1.1rem;
+            margin-bottom: 6px;
+        }
+        .header-actions {
+            display: flex;
+            gap: 18px;
+            align-items: center;
+        }
+        .header-actions a, .header-actions button {
+            color: #fff;
+            background: #36348d;
+            border: none;
+            padding: 9px 27px;
+            border-radius: 6px;
+            font-size: 1.06rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            outline: none;
+            margin-left: 8px;
+        }
+        .main-bg {
+            background: #f6fff1;
+            width: 100%;
+            min-height: 100vh;
+            padding-bottom: 30px;
+        }
+        .generator-title {
+            text-align: center;
+            font-weight: bold;
+            margin-bottom: 10px;
+            padding-top: 12px;
+            font-size: 1.18rem;
+            background: #f6fff1;
+        }
+        .payslip-box {
+            max-width: 960px;
+            background: #fff;
+            margin: 28px auto 0 auto;
+            border-radius: 16px;
+            box-shadow: 0 1px 16px 0 rgba(46, 38, 127, 0.10);
+            padding: 22px 32px 32px 32px;
+            border: 1.5px solid #e3eddb;
+        }
+        .payslip-header {
+            display: flex;
+            justify-content: space-between;
+        }
+        .payslip-logo {
+            width: 80px;
+            margin-bottom: 9px;
+        }
+        .payslip-meta {
+            text-align: right;
+        }
+        .meta-title {
+            font-weight: bold;
+            font-size: 1.15rem;
+        }
+        .meta-date {
+            font-size: 1.1rem;
+            color: #313177;
+        }
+        .payslip-company {
+            margin-bottom: 18px;
+        }
+        .payslip-company-name {
+            font-weight: bold;
+            font-size: 1.15rem;
+        }
+        .payslip-divider {
+            border: 0;
+            border-top: 2px solid #e2e8f0;
+            margin: 16px 0;
+        }
+        .section-title {
+            font-size: 1.17rem;
+            color: #313177;
+            font-weight: bold;
+            margin-bottom: 9px;
+        }
+        .paysummary-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 2fr 1fr;
+            gap: 11px 35px;
+            margin-bottom: 20px;
+        }
+        .paysummary-label {
+            font-weight: 600;
+            color: #36348d;
+            margin-bottom: 2px;
+            font-size: 1rem;
+        }
+        .paysummary-input {
+            border: 1px solid #b7b7e8;
+            border-radius: 6px;
+            padding: 7px 9px;
+            min-width: 130px;
+            font-size: 1.05rem;
+            margin-bottom: 8px;
+            width: 100%;
+        }
+        .tables-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            margin-top: 12px;
+            gap: 20px;
+        }
+        table {
+            width: 100%;
+            background: #f6fff1;
+            border-radius: 6px;
+            border-spacing: 0;
+        }
+        th {
+            background: #f6fff1;
+            color: #313177;
+            font-size: 1.10rem;
+            font-weight: 700;
+            padding: 10px 8px;
+        }
+        td {
+            padding: 8px 8px 9px 8px;
+            font-size: 1.05rem;
+        }
+        .table-footer {
+            background: #36348d;
+            color: #fff;
+            font-weight: bold;
+            font-size: 1.11rem;
+        }
+        .summary-row {
+            margin-top: 22px;
+            background: #f6fff1;
+            border-radius: 11px;
+            padding: 16px 19px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border: 1px solid #e3eddb;
+            font-size: 1.11rem;
+        }
+        .summary-title {
+            font-weight: bold;
+        }
+        .summary-amount {
+            color: #fff;
+            background: #36348d;
+            border-radius: 6px;
+            padding: 7px 35px;
+            font-size: 1.17rem;
+            font-weight: 700;
+        }
+        .amount-in-words {
+            margin-top: 4px;
+            font-size: 1.08rem;
+            text-align: left;
+            color: #444;
+        }
+        .btn-row {
+            text-align: center;
+        }
+        .generate-btn {
+            background: #36348d;
+            color: #fff;
+            font-size: 1.17rem;
+            font-weight: 700;
+            padding: 14px 60px;
+            margin-top: 28px;
+            border: none;
+            border-radius: 33px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .generate-btn:hover {
+            background: #2a2667;
+        }
+        @media (max-width: 890px) {
+            .paysummary-grid, .tables-section {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px 20px;
+            }
+        }
+        @media (max-width: 600px) {
+            .payslip-box {
+                padding: 8px;
+            }
+            .paysummary-grid, .tables-section {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+            .header, .header-actions {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        .summary-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 34px;
+    background: #fff;
+    border-radius: 7px;
+    padding: 15px 25px 15px 25px;
+    border: 1.3px solid #e0e4f6;
+}
+.summary-label {
+    display: block;
+    color: #313177;
+    font-weight: 600;
+    margin-bottom: 6px;
+    font-size: 1.01rem;
+}
+.paysummary-input {
+    width: 100%;
+    font-size: 1rem;
+    padding: 9px;
+    border: 1px solid #b7b7e8;
+    border-radius: 5px;
+    background: #f9faff;
+}
+
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-logo-title">
+            <img src="{% static 'auth_app/vetri_logo.png' %}" class="header-logo" />
+            <span class="header-title">VETRI IT SYSTEMS</span>
+            <span class="header-sub">-Employee Payslip-</span>
+        </div>
+        {% if success %}
+    <div style="color: green; text-align:center; margin-bottom:10px;">
+        Payslip generated and saved!
+    </div>
+{% endif %}
+
+        <div class="header-actions">
+            <a href="#">Generate Payslip</a>
+            <form action="{% url 'login' %}" method="post" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit">Logout</button>
+            </form>
+        </div>
+    </div>
+    <div class="main-bg">
+        <div class="generator-title">EMPLOYEE PAYSLIP GENERATOR</div>
+        <div class="payslip-box">
+            <div class="payslip-header">
+                <div>
+                    <img src="{% static 'auth_app/vetri_logo.png' %}" class="payslip-logo"/>
+                    <div class="payslip-company">
+                        <div class="payslip-company-name">VETRI IT SYSTEMS PVT LTD.,</div>
+                        <div>Shanthi complex, Second floor,<br/>
+                        Surandai, Tenkasi – 627 859<br/>
+                        India</div>
+                    </div>
+                </div>
+                <div class="payslip-meta">
+                    <div>Payslip for the Month</div>
+                    <div class="meta-title">OCTOBER 2025</div>
+                </div>
+            </div>
+            <hr class="payslip-divider"/>
+
+            <form id="payslip-form" method="post" action="{% url 'payslip' %}">
+                 {% csrf_token %}
+                <div class="employee-summary-section">
+    <div style="font-size: 1.13rem; font-weight: 700; color: #313177; margin-bottom: 8px; margin-top: 18px;">
+        Employee Pay Summary<span style="color: #e12929;">*</span>
+    </div>
+    <div class="summary-grid">
+        <div>
+            <label class="summary-label">Employee Name</label>
+            <input type="text" name="employee_name" value="Yedidyah Cherub" class="paysummary-input" required />
+        </div>
+        <div>
+            <label class="summary-label">Paid Days</label>
+            <input type="number" name="paid_days" value="26" class="paysummary-input" required />
+        </div>
+        <div>
+            <label class="summary-label">Employee ID</label>
+            <input type="text" name="employee_id" value="1122334455" class="paysummary-input" required />
+        </div>
+        <div>
+            <label class="summary-label">Loss of Pay Days</label>
+            <input type="number" name="loss_pay_days" value="0" class="paysummary-input" required />
+        </div>
+        <div>
+            <label class="summary-label">Pay Period</label>
+            <input type="text" name="pay_period" value="Sep 1, 2025 - Sep 30, 2025" class="paysummary-input" required />
+        </div>
+        <div>
+            <label class="summary-label">Payment Date</label>
+            <input type="text" name="payment_date" value="Oct 15, 2025" class="paysummary-input" required />
+        </div>
+    </div>
+</div>
+
+
+                <div class="section-title">Income Details<span style="color: #a91414">*</span></div>
+                <div class="tables-section">
+                    <table id="earnings-table">
+                        <thead>
+                            <tr>
+                                <th>Earnings</th>
+                                <th>Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Basic</td>
+                                <td><input type="number" name="basic" value="15000" class="paysummary-input" style="width:80px;" required /></td>
+                            </tr>
+                            <tr>
+                                <td>Incentive</td>
+                                <td><input type="number" name="incentive" value="1000" class="paysummary-input" style="width:80px;" required /></td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr class="table-footer">
+                                <td>Gross Earnings</td>
+                                <td id="gross-earnings">₹ 16,000</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                    <table id="deduction-table">
+                        <thead>
+                            <tr>
+                                <th>Deduction</th>
+                                <th>Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Income Tax</td>
+                                <td><input type="number" name="income_tax" value="500" class="paysummary-input" style="width:80px;" required /></td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr class="table-footer">
+                                <td>Total Deduction</td>
+                                <td id="total-deduction">₹ 500</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+
+                <div class="summary-row">
+                    <div>
+                        <div class="summary-title">TOTAL NET PAYABLE</div>
+                        <div style="font-size:0.93rem;">Gross Earnings – Total Deduction</div>
+                    </div>
+                    <div class="summary-amount" id="net-payable">₹ 15,500</div>
+                </div>
+                <div class="amount-in-words" id="amount-in-words">
+                    Amount in words : Indian Rupee Fifteen thousand Five Hundred Only
+                </div>
+                <div class="btn-row">
+                    <button class="generate-btn" type="submit">Generate Payslip</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script>
+        // JavaScript for auto-calculation
+        function formatINR(x) {
+            x = Math.round(x);
+            return '₹ ' + x.toLocaleString('en-IN');
+        }
+
+        // Amount in words function (simple version)
+        function numberToWords(num) {
+            var a = [
+                '', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten',
+                'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'
+            ];
+            var b = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+            if ((num = num.toString()).length > 9) return 'overflow';
+            var n = ('000000000' + num).substr(-9).match(/^(\d{2})(\d{2})(\d{2})(\d{1})(\d{2})$/);
+            if (!n) return;
+            var str = '';
+            str += (n[1] != 0) ? (a[Number(n[1])] || b[n[1][0]] + ' ' + a[n[1][1]]) + 'crore ' : '';
+            str += (n[2] != 0) ? (a[Number(n[2])] || b[n[2][0]] + ' ' + a[n[2][1]]) + 'lakh ' : '';
+            str += (n[3] != 0) ? (a[Number(n[3])] || b[n[3][0]] + ' ' + a[n[3][1]]) + 'thousand ' : '';
+            str += (n[4] != 0) ? (a[Number(n[4])] || b[n[4][0]] + ' ' + a[n[4][1]]) + 'hundred ' : '';
+            str += (n[5] != 0) ? ((str != '') ? 'and ' : '') + (a[Number(n[5])] || b[n[5][0]] + ' ' + a[n[5][1]]) + ' ' : '';
+            return str.charAt(0).toUpperCase() + str.trim() + ' only';
+        }
+
+        function updatePayslipAmounts() {
+            // Earnings
+            var basic = parseInt(document.querySelector('input[name="basic"]').value) || 0;
+            var incentive = parseInt(document.querySelector('input[name="incentive"]').value) || 0;
+            var gross = basic + incentive;
+            document.getElementById('gross-earnings').textContent = formatINR(gross);
+
+            // Deductions
+            var income_tax = parseInt(document.querySelector('input[name="income_tax"]').value) || 0;
+            var total_deduction = income_tax;
+            document.getElementById('total-deduction').textContent = formatINR(total_deduction);
+
+            // Net Payable
+            var net = gross - total_deduction;
+            document.getElementById('net-payable').textContent = formatINR(net);
+
+            // Amount in words
+            document.getElementById('amount-in-words').textContent = 'Amount in words : Indian Rupee ' + numberToWords(net).replace(/^\w/, (c) => c.toUpperCase());
+        }
+
+        document.querySelectorAll('input[type="number"]').forEach(input => {
+            input.addEventListener('input', updatePayslipAmounts);
+        });
+        window.onload = updatePayslipAmounts;
+    </script>
+</body>
+</html>
